@@ -1,4 +1,5 @@
 \documentclass[12pt,handout]{beamer}
+%\documentclass[12pt]{beamer}
 \usepackage{tikz}
 \usepackage[italian]{babel}
 \usepackage{minted}
@@ -16,7 +17,7 @@
 \subtitle{Corso in Ingegneria del Software}
 \author{Alessandro Righi \and Cristiano Di Bari}
 \institute{Università degli Studi di Verona}
-\date{9 Novembre 2023}
+\date{27 Ottobre 2025}
 
 \begin{document}
 \begin{frame}
@@ -38,7 +39,7 @@ Queste slides sono rilasciate con licenza CC BY 4.0. Puoi trovare una copia dell
 \begin{itemize}
 \item laurea magistrale @ UniVR
 \item istruttore @ CyberChallenge
-\item \textit{System Developer} @ IOTINGA
+\item \textit{Applied Research Director} @ IOTINGA
 \end{itemize}        
 {\color{blue}\rule{\linewidth}{2pt}}%
 \begin{center}
@@ -60,7 +61,7 @@ Alessandro Righi
 \begin{itemize}
 \item laurea magistrale @ UniVR
 \item istruttore @ CyberChallenge
-\item \textit{Applied Research Director} @ IOTINGA
+\item \textit{Staff Engineer} @ IOTINGA
 \end{itemize}
 \end{center}
 \end{column}%
@@ -127,6 +128,25 @@ Per queste lezioni ci concentreremo sulla categoria \textit{Web}.
 \Huge\center Iniziamo!
 \end{frame}
 
+\begin{frame}{Challenges}
+Vediamo le prime challenge. Per queste lezioni utilizzeremo delle challenge 
+prese dalla piattaforma di allenamento delle Olimpiadi di Cybersecurity (\url{https://olicyber.it}), 
+a cui vi invitiamo ad iscrivevi.
+\end{frame}
+
+\begin{frame}{Burp Suite}
+    Introduciamo un tool che ci sarà utile per le prossime challenge. 
+    \vfill
+\begin{itemize}
+    \item Il tool \textit{Burp Suite} (scaricabile in versione community gratuitamente) agisce 
+        come proxy HTTP
+    \item Agendo da proxy blocca le richieste HTTP fra il browser ed il server, e consente di ispezionarle, eventualmetne modificarle e quindi farne il forward al server.
+    \item Include anche una serie di utilità, ad esempio la possibilità di decodificare valori in vari formati, ad esempio base64.
+\end{itemize}
+    \vfill
+    Vediamone una demo!
+\end{frame}
+
 \section{Path traversal}
 \subsection{Introduzione}
 \begin{frame}{Path traversal}
@@ -169,12 +189,7 @@ Cosa consente di fare questa vulnerabilità?
 \end{block}
 
 \end{frame}
-\subsection{Challenges}
-\begin{frame}{Challenges}
-Vediamo la prima challenge. Per queste lezioni utilizzeremo delle challenge 
-prese dalla piattaforma di allenamento delle Olimpiadi di Cybersecurity (\url{https://olicyber.it}), 
-a cui vi invitiamo ad iscrivevi.
-\end{frame}
+% \subsection{Challenges}
 
 \begin{frame}{Traverse me}
     \url{https://training.olicyber.it/challenges\#challenge-504}
@@ -194,66 +209,52 @@ a cui vi invitiamo ad iscrivevi.
     \end{exampleblock}
 \end{frame}
 
-\begin{frame}{Traverse me more}
-    \url{https://training.olicyber.it/challenges\#challenge-507}
-    \vfill
-    Questa volta ho fixato il problema della galleria d'arte, non riuscirai mai a carpire il mio segreto.
-    \vfill
-    \pause
-    \begin{itemize}
-        \item Provando ad applicare la soluzione per la challenge precedente ci accorgiamo che non funziona!
-        \pause
-        \item Guardando il codice sorgente, notiamo che viene fatto un \textit{sanitize} del nome del file che rimuove alcuni caratteri.
-        \pause
-        \item Possiamo bypassare questo controllo?
-        \pause
-    \end{itemize}
-\end{frame}
+% \begin{frame}{Traverse me more}
+%     \url{https://training.olicyber.it/challenges\#challenge-507}
+%     \vfill
+%     Questa volta ho fixato il problema della galleria d'arte, non riuscirai mai a carpire il mio segreto.
+%     \vfill
+%     \pause
+%     \begin{itemize}
+%         \item Provando ad applicare la soluzione per la challenge precedente ci accorgiamo che non funziona!
+%         \pause
+%         \item Guardando il codice sorgente, notiamo che viene fatto un \textit{sanitize} del nome del file che rimuove alcuni caratteri.
+%         \pause
+%         \item Possiamo bypassare questo controllo?
+%         \pause
+%     \end{itemize}
+% \end{frame}
 
-\begin{frame}{Light or dark}
-    \url{https://training.olicyber.it/challenges\#challenge-49}
-    \vfill
-    \begin{itemize}
-        \item La challenge mostra un sito web in cui è possibile selezionare il tema, come viene applicato lo stile alla pagina html?
-        \pause
-        \item Scaricando il file sorgente php notiamo che lo sviluppatore ha applicato dei filtri per evitare che un utente malintenzionato possa caricare un file diverso dai fogli css.
-        \pause
-        \item Il secondo controllo verifica che l'estensione del file da caricare sia \texttt{.css}, in caso contrario aggiunge l'estensione richiesta tramite una concatenazione di stringhe. Questo controllo sembra difficile da aggirare...o forse no.
-        \pause
-    \end{itemize}
+% \begin{frame}{Light or dark}
+%     \url{https://training.olicyber.it/challenges\#challenge-49}
+%     \vfill
+%     \begin{itemize}
+%         \item La challenge mostra un sito web in cui è possibile selezionare il tema, come viene applicato lo stile alla pagina html?
+%         \pause
+%         \item Scaricando il file sorgente php notiamo che lo sviluppatore ha applicato dei filtri per evitare che un utente malintenzionato possa caricare un file diverso dai fogli css.
+%         \pause
+%         \item Il secondo controllo verifica che l'estensione del file da caricare sia \texttt{.css}, in caso contrario aggiunge l'estensione richiesta tramite una concatenazione di stringhe. Questo controllo sembra difficile da aggirare...o forse no.
+%         \pause
+%     \end{itemize}
 
-    \begin{block}{Suggerimento}
-        Avete mai sentito parlare di ``Null Byte Injection''?
-    \end{block}
-\end{frame}
+%     \begin{block}{Suggerimento}
+%         Avete mai sentito parlare di ``Null Byte Injection''?
+%     \end{block}
+% \end{frame}
 
-\begin{frame}{Burp Suite}
-    Introduciamo un tool che ci sarà utile per le prossime challenge. 
-    \vfill
-\begin{itemize}
-    \item Il tool \textit{Burp Suite} (scaricabile in versione community gratuitamente) agisce 
-        come proxy HTTP
-    \item Agendo da proxy blocca le richieste HTTP fra il browser ed il server, e consente di ispezionarle, eventualmetne modificarle e quindi farne il forward al server.
-    \item Include anche una serie di utilità, ad esempio la possibilità di decodificare valori in vari formati, ad esempio base64.
-\end{itemize}
-    \vfill
-    Vediamone una demo!
-\end{frame}
-
-\begin{frame}{Flags shop}
-    \url{https://training.olicyber.it/challenges\#challenge-43}
-    \vfill
-    \begin{itemize}
-        \item La challenge mostra un sito web dal quale è possibile acquistare dei prodotti
-        \pause
-        \item Forse guardare le richieste che effettua l'applicazione web aiuta?
-    \end{itemize}
-    \vfill
-    \begin{exampleblock}{Domanda}
-        Quale tool visto prima potrebbe agevolarci nello svolgimento di questa challenge?
-    \end{exampleblock}
-\end{frame}
-
+% \begin{frame}{Flags shop}
+%     \url{https://training.olicyber.it/challenges\#challenge-43}
+%     \vfill
+%     \begin{itemize}
+%         \item La challenge mostra un sito web dal quale è possibile acquistare dei prodotti
+%         \pause
+%         \item Forse guardare le richieste che effettua l'applicazione web aiuta?
+%     \end{itemize}
+%     \vfill
+%     \begin{exampleblock}{Domanda}
+%         Quale tool visto prima potrebbe agevolarci nello svolgimento di questa challenge?
+%     \end{exampleblock}
+% \end{frame}
 
 \section{SQL Injection}
 \begin{frame}[fragile]{SQL Injection}
@@ -317,32 +318,32 @@ Mai compore query SQL interpolando stringhe!
 
 \end{frame}
 
-\begin{frame}{Admin's secret}
-\url{https://training.olicyber.it/challenges\#challenge-44}
-\vfill
-\begin{itemize}
-    \item analizza attentamente il codice sorgente
-    \pause
-    \item nel login vengono usati i prepared statement, forse il problema è nella registrazione
-    \pause
-    \item riesci a creare un utente di tipo admin?
-\end{itemize}
+% \begin{frame}{Admin's secret}
+% \url{https://training.olicyber.it/challenges\#challenge-44}
+% \vfill
+% \begin{itemize}
+%     \item analizza attentamente il codice sorgente
+%     \pause
+%     \item nel login vengono usati i prepared statement, forse il problema è nella registrazione
+%     \pause
+%     \item riesci a creare un utente di tipo admin?
+% \end{itemize}
 
-\end{frame}
+% \end{frame}
 
-\begin{frame}{Password changer 3000}
-    \url{https://training.olicyber.it/challenges\#challenge-59}
-    \vfill
-    Riesci a cambiare la password dell'utente "admin"?
-    \begin{itemize}
-        \item Un sito per cambiare le password degli utenti...non sembra molto utile.
-        \pause
-        \item Provando a cambiare la password dell'utente ``pippo'' otteniamo in risposta una nuova password. Proviamo ad analizzare la richiesta HTTP che abbiamo appena effettuato. 
-        \pause
-        \item Dovremmo riuscire ad impersonare l'utente ``admin'', forse la codifica \texttt{Base64} può esserci d'aiuto.
-        \pause
-    \end{itemize}
-\end{frame}
+% \begin{frame}{Password changer 3000}
+%     \url{https://training.olicyber.it/challenges\#challenge-59}
+%     \vfill
+%     Riesci a cambiare la password dell'utente "admin"?
+%     \begin{itemize}
+%         \item Un sito per cambiare le password degli utenti...non sembra molto utile.
+%         \pause
+%         \item Provando a cambiare la password dell'utente ``pippo'' otteniamo in risposta una nuova password. Proviamo ad analizzare la richiesta HTTP che abbiamo appena effettuato. 
+%         \pause
+%         \item Dovremmo riuscire ad impersonare l'utente ``admin'', forse la codifica \texttt{Base64} può esserci d'aiuto.
+%         \pause
+%     \end{itemize}
+% \end{frame}
 
 \begin{frame}{Curl}
 \begin{itemize}
@@ -369,102 +370,127 @@ Dagli strumenti di sviluppo di Firefox e Chrome nella pagina \textit{Rete} è po
 \end{block}
 \end{frame}
 
-\begin{frame}{A TOO small reminder...}
-\url{https://training.olicyber.it/challenges\#challenge-36}
+% \begin{frame}{A TOO small reminder...}
+% \url{https://training.olicyber.it/challenges\#challenge-36}
+% \vfill
+% \begin{itemize}
+%     \pause
+%     \item assicurati di specificare il \textit{Content-Type} corretto!
+%     \pause
+%     \item non sembrano esserci vulnerabilità nel login
+%     \pause
+%     \item guarda attentamente il cookie di sessione che viene assegnato, noti nulla?
+%     \pause
+%     \item possiamo presumere che l'admin abbia una sessione aperta
+% \end{itemize}
+% \pause
+% \vfill
+% \begin{alertblock}{Prevenzione}
+% I cookie di sessione dovrebbero essere impossibili da indovinare
+% \end{alertblock}
+% \end{frame}
+
+% \begin{frame}{ZioFrank}
+% \url{https://training.olicyber.it/challenges\#challenge-53}
+% \vfill
+% \pause
+% \begin{itemize}
+%     \item la vulnerabilità non è un SQL injection
+%     \pause
+%     \item controlla \textit{attentamente} lo schema dei dati
+%     \pause
+%     \item sembra che venga effettuata una query separata per capire se l'utente è admin
+%     \pause
+%     \item qualcosa previene il creare un nuovo utente con lo stesso username di uno esistente?
+%     \pause
+% \end{itemize}
+% \vfill
+% \begin{block}{Suggerimento}
+% È sempre buona norma definire le colonne univoche con \texttt{UNIQUE}
+% \end{block}
+% \end{frame}
+
+% \begin{frame}{NGROK}
+%     \begin{itemize}
+%         \item \textit{NGROK} è uno strumento che permette di esporre una applicazione in ascolto su \texttt{localhost} ad internet
+%         \item viene generalmente usato per il testing di applicazioni web o API
+%         \item per prima cosa tiriamo su un server http: \texttt{php -S 127.0.0.1:5000}
+%         \item attiviamo il tunnel con ngrok: \texttt{ngrok http 5000}
+%     \end{itemize}
+%     \vfill
+%     Il tool è gratuitamente scaricabile da 
+%     \url{https://ngrok.com/download}.
+% \end{frame}
+
+% \begin{frame}[fragile]{Cross-Site Scripting}
+% \begin{minted}{javascript}
+%     document.innerHTML = "Benvenuto, " + username
+% \end{minted}
+% \vfill
+% \begin{exampleblock}{Domanda}
+% Cosa c'è di sbagliato in questo codice apparentemente innocuo?
+% \end{exampleblock}
+% \end{frame}
+
+% \begin{frame}{Cross-Site Scripting}
+% \begin{itemize}
+% \item cosa accade se username contiene degli elementi HTML?
+% \pause
+% \item in particolare, se contiene dei tag \texttt{<script>}?
+% \pause
+% \item è possibile far eseguire del codice JavaScript a chiunque apra quella pagina!
+% \pause
+% \item ad esempio, possiamo leggere il cookie di sessione e farlo inviare ad un nostro server
+% \pause
+% \item oppure fare richieste alla pagina stessa con i cookie dell'utente
+% \end{itemize}
+% \pause
+% \vfill
+% \begin{alertblock}{Prevenzione}
+% Usa sempre un framework o una libreria che si occupa di sanificare il testo che inserisci nelle pagine HTML dinamiche!
+% \end{alertblock}
+% \end{frame}
+
+
+% \begin{frame}{Curious George}
+%     \url{https://training.olicyber.it/challenges\#challenge-40}
+%     \vfill
+%     \begin{itemize}
+%         \item Dopo aver fatto il login accediamo alla pagina riservata del nostro utente. Se ricarichiamo la pagina come fa il sito a capire la nostra identità?
+%         \pause
+%         \item Il sito sembra navigabile specificando nel URL il parametro GET id, purtroppo questa funzione é riservata all'amministratore.
+%         \pause
+%         \item La funzionalità principale della piattaforma consiste nel modificare la descrizione del proprio utente. Chissá chi la leggerà mai...
+%         \pause
+%         \item Esiste anche una pagina per segnalare bug all'admin della piattaforma, possiamo sfruttarla a nostro vantaggio?
+%         \pause
+%     \end{itemize}
+%     \vfill
+% \end{frame}
+
+\begin{frame}{Adesso tocca a voi!}
+In questa lezione abbiamo potuto solo avere un assaggio del mondo delle CTF.
 \vfill
+Adesso tocca a voi!
+\vfill
+Vi chiediamo di provare a risolvere queste challenge per il prossimo incontro:
 \begin{itemize}
-    \pause
-    \item assicurati di specificare il \textit{Content-Type} corretto!
-    \pause
-    \item non sembrano esserci vulnerabilità nel login
-    \pause
-    \item guarda attentamente il cookie di sessione che viene assegnato, noti nulla?
-    \pause
-    \item possiamo presumere che l'admin abbia una sessione aperta
+    \item Traverse me more \url{https://training.olicyber.it/challenges\#challenge-507}
+    \item Flag shop \url{https://training.olicyber.it/challenges\#challenge-43}
+    \item Admin's secret \url{https://training.olicyber.it/challenges\#challenge-44}
 \end{itemize}
-\pause
-\vfill
-\begin{alertblock}{Prevenzione}
-I cookie di sessione dovrebbero essere impossibili da indovinare
-\end{alertblock}
 \end{frame}
 
-\begin{frame}{ZioFrank}
-\url{https://training.olicyber.it/challenges\#challenge-53}
-\vfill
-\pause
-\begin{itemize}
-    \item la vulnerabilità non è un SQL injection
-    \pause
-    \item controlla \textit{attentamente} lo schema dei dati
-    \pause
-    \item sembra che venga effettuata una query separata per capire se l'utente è admin
-    \pause
-    \item qualcosa previene il creare un nuovo utente con lo stesso username di uno esistente?
-    \pause
-\end{itemize}
-\vfill
-\begin{block}{Suggerimento}
-È sempre buona norma definire le colonne univoche con \texttt{UNIQUE}
-\end{block}
-\end{frame}
-
-\begin{frame}{NGROK}
+\begin{frame}{Adesso tocca a voi!}
     \begin{itemize}
-        \item \textit{NGROK} è uno strumento che permette di esporre una applicazione in ascolto su \texttt{localhost} ad internet
-        \item viene generalmente usato per il testing di applicazioni web o API
-        \item per prima cosa tiriamo su un server http: \texttt{php -S 127.0.0.1:5000}
-        \item attiviamo il tunnel con ngrok: \texttt{ngrok http 5000}
-    \end{itemize}
-    \vfill
-    Il tool è gratuitamente scaricabile da 
-    \url{https://ngrok.com/download}.
-\end{frame}
-
-\begin{frame}[fragile]{Cross-Site Scripting}
-\begin{minted}{javascript}
-    document.innerHTML = "Benvenuto, " + username
-\end{minted}
-\vfill
-\begin{exampleblock}{Domanda}
-Cosa c'è di sbagliato in questo codice apparentemente innocuo?
-\end{exampleblock}
-\end{frame}
-
-\begin{frame}{Cross-Site Scripting}
-\begin{itemize}
-\item cosa accade se username contiene degli elementi HTML?
-\pause
-\item in particolare, se contiene dei tag \texttt{<script>}?
-\pause
-\item è possibile far eseguire del codice JavaScript a chiunque apra quella pagina!
-\pause
-\item ad esempio, possiamo leggere il cookie di sessione e farlo inviare ad un nostro server
-\pause
-\item oppure fare richieste alla pagina stessa con i cookie dell'utente
+        \item Password changer 3000 \url{https://training.olicyber.it/challenges\#challenge-59}
+    \item Light or Dark \url{https://training.olicyber.it/challenges\#challenge-49}
+    \item A too small reminder \url{https://training.olicyber.it/challenges\#challenge-36}
+    \item Zio Frank \url{https://training.olicyber.it/challenges\#challenge-53}
 \end{itemize}
-\pause
+
 \vfill
-\begin{alertblock}{Prevenzione}
-Usa sempre un framework o una libreria che si occupa di sanificare il testo che inserisci nelle pagine HTML dinamiche!
-\end{alertblock}
-\end{frame}
-
-
-\begin{frame}{Curious George}
-    \url{https://training.olicyber.it/challenges\#challenge-40}
-    \vfill
-    \begin{itemize}
-        \item Dopo aver fatto il login accediamo alla pagina riservata del nostro utente. Se ricarichiamo la pagina come fa il sito a capire la nostra identità?
-        \pause
-        \item Il sito sembra navigabile specificando nel URL il parametro GET id, purtroppo questa funzione é riservata all'amministratore.
-        \pause
-        \item La funzionalità principale della piattaforma consiste nel modificare la descrizione del proprio utente. Chissá chi la leggerà mai...
-        \pause
-        \item Esiste anche una pagina per segnalare bug all'admin della piattaforma, possiamo sfruttarla a nostro vantaggio?
-        \pause
-    \end{itemize}
-    \vfill
+Vi chiediamo di risolvere le challenge e consegnare un piccolo writeup della soluzione in formato Markdown su Moodle.
 \end{frame}
 
 \begin{frame}{Grazie per l'attenzione}
